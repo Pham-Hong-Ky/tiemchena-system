@@ -76,8 +76,8 @@ export function ExclusiveSetsSection({ onSelectCategory }: ExclusiveSetsSectionP
           {/* Card 2: Bộ tứ giải nhiệt */}
           <div className="relative rounded-3xl overflow-hidden shadow-lg border border-amber-200/60 group bg-slate-900 aspect-[16/10] sm:aspect-[16/9] flex flex-col justify-end p-5 sm:p-7 text-white">
             <img
-              src={getOptimizedImageUrl("https://res.cloudinary.com/vhguqaqt/image/upload/v1790778362/tiemchena/menu/banner-che.jpg", { width: 800, crop: "fill" })}
-              alt="Bộ tứ giải nhiệt thanh mát Tiệm Chè Na"
+              src="/banners/chan-ga-sot-thai.jpg"
+              alt="Chân gà sốt Thái Tiệm Chè Na"
               loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-90"
