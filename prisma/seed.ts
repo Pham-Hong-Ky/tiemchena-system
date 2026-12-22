@@ -29,9 +29,9 @@ async function main() {
       openingHours: "09:00 - 22:30",
       bannerAnnouncement:
         "GIẢM NGAY 10% tổng hóa đơn khi đặt trước hoặc chốt đơn qua Zalo hôm nay!",
-      qrBankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "MB",
+      qrBankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "TPB",
       qrAccountNumber:
-        process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || "836888181",
+        process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || "54495466868",
       qrAccountName:
         process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || "HO KINH DOANH TIEM CHE NA",
       zaloUrl: "https://zalo.me/0986479285",

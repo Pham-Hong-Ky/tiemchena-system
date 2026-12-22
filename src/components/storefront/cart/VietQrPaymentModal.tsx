@@ -31,9 +31,9 @@ export function VietQrPaymentModal({
   isOpen,
   onClose,
   order,
-  bankId = "MB",
+  bankId = "TPB",
   accountName = "HO KINH DOANH TIEM CHE NA",
-  accountNumber = "836888181",
+  accountNumber = "54495466868",
   onPaymentSuccess,
 }: VietQrPaymentModalProps) {
   const [copiedMemo, setCopiedMemo] = useState(false);
@@ -44,8 +44,8 @@ export function VietQrPaymentModal({
   const [isGeneratingQr, setIsGeneratingQr] = useState(true);
 
   // Đảm bảo số tài khoản và ngân hàng luôn có giá trị an toàn
-  const safeBankId = bankId || "MB";
-  const safeAccountNumber = accountNumber || "836888181";
+  const safeBankId = bankId || "TPB";
+  const safeAccountNumber = accountNumber || "54495466868";
   const safeAccountName = accountName || "HO KINH DOANH TIEM CHE NA";
 
   // Reset state and generate instant VietQR when a new order is passed

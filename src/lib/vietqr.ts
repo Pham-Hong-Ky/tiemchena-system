@@ -17,8 +17,8 @@ export const BANK_BIN_MAP: Record<string, string> = {
   ACB: "970416",
   BIDV: "970418",
   VIB: "970441",
-  TPB: "970458",
-  TPBANK: "970458",
+  TPB: "970423",
+  TPBANK: "970423",
   STB: "970403",
   SACOMBANK: "970403",
   HDB: "970437",
@@ -32,6 +32,40 @@ export const BANK_BIN_MAP: Record<string, string> = {
   LIENVIETPOSTBANK: "970449",
   SEABANK: "970440",
 };
+
+// Tên hiển thị cho khách theo mã ngân hàng
+const BANK_DISPLAY_NAME: Record<string, string> = {
+  MB: "MB Bank (Quân Đội)",
+  MBBANK: "MB Bank (Quân Đội)",
+  VCB: "Vietcombank",
+  VIETCOMBANK: "Vietcombank",
+  TCB: "Techcombank",
+  TECHCOMBANK: "Techcombank",
+  VPB: "VPBank",
+  VPBANK: "VPBank",
+  ACB: "ACB",
+  BIDV: "BIDV",
+  VIB: "VIB",
+  TPB: "TPBank",
+  TPBANK: "TPBank",
+  STB: "Sacombank",
+  SACOMBANK: "Sacombank",
+  HDB: "HDBank",
+  HDBANK: "HDBank",
+  VBA: "Agribank",
+  AGRIBANK: "Agribank",
+  OCB: "OCB",
+  MSB: "MSB",
+  SHB: "SHB",
+  LPB: "LPBank",
+  LIENVIETPOSTBANK: "LPBank",
+  SEABANK: "SeABank",
+};
+
+export function getBankDisplayName(bankId: string): string {
+  const key = (bankId || "").toUpperCase().trim();
+  return BANK_DISPLAY_NAME[key] || bankId;
+}
 
 /**
  * CRC16-CCITT Checksum Calculation (EMVCo Tag 63)
@@ -70,9 +104,9 @@ export function generateVietQrEmvCo({
   amount?: number;
   memo?: string;
 }): string {
-  const cleanBankKey = (bankId || "MB").toUpperCase().trim();
+  const cleanBankKey = (bankId || "TPB").toUpperCase().trim();
   const bankBin = BANK_BIN_MAP[cleanBankKey] || cleanBankKey;
-  const cleanAccountNo = (accountNumber || "836888181").replace(/[\s.-]/g, "");
+  const cleanAccountNo = (accountNumber || "54495466868").replace(/[\s.-]/g, "");
 
   // Tag 38: Beneficiary Info
   const napasGuid = tlv("00", "A000000727");

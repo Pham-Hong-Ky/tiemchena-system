@@ -40,7 +40,7 @@ Không bao giờ viết khóa/mật khẩu thẳng vào code. Mọi bí mật n�
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | | Lưu ảnh món |
 | `NEXT_PUBLIC_SITE_URL` | | `https://datmon.tiemchena.life` |
 | `NEXT_PUBLIC_HOTLINE`, `NEXT_PUBLIC_ZALO_PHONE` | | `0986479285` |
-| `NEXT_PUBLIC_VIETQR_BANK_ID`, `NEXT_PUBLIC_VIETQR_ACCOUNT_NO`, `NEXT_PUBLIC_VIETQR_ACCOUNT_NAME` | | Tài khoản nhận tiền (MB · 836888181) |
+| `NEXT_PUBLIC_VIETQR_BANK_ID`, `NEXT_PUBLIC_VIETQR_ACCOUNT_NO`, `NEXT_PUBLIC_VIETQR_ACCOUNT_NAME` | | Tài khoản nhận tiền (TPBank · 54495466868) |
 
 ## Deploy lên Vercel
 

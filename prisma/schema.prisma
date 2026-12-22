@@ -140,8 +140,8 @@ model StoreSetting {
   address            String   @default("Vũ Lăng, Ngũ Hiệp, Thanh Trì, Hà Nội")
   openingHours       String   @default("09:00 - 22:30")
   bannerAnnouncement String   @default("GIẢM NGAY 10% tổng hóa đơn khi đặt trước hoặc chốt đơn qua Zalo hôm nay!")
-  qrBankId           String   @default("MB") // Vietinbank, MB, VCB...
-  qrAccountNumber    String   @default("836888181")
+  qrBankId           String   @default("TPB") // Vietinbank, MB, VCB...
+  qrAccountNumber    String   @default("54495466868")
   qrAccountName      String   @default("HO KINH DOANH TIEM CHE NA")
   zaloUrl            String   @default("https://zalo.me/0986479285")
   isAcceptingOrders  Boolean  @default(true)

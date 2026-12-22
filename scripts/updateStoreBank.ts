@@ -8,8 +8,8 @@ async function main() {
     const updated = await prisma.storeSetting.update({
       where: { id: setting.id },
       data: {
-        qrBankId: "MB",
-        qrAccountNumber: "836888181",
+        qrBankId: "TPB",
+        qrAccountNumber: "54495466868",
         qrAccountName: "HO KINH DOANH TIEM CHE NA",
       },
     });
@@ -18,8 +18,8 @@ async function main() {
     const created = await prisma.storeSetting.create({
       data: {
         id: "default",
-        qrBankId: "MB",
-        qrAccountNumber: "836888181",
+        qrBankId: "TPB",
+        qrAccountNumber: "54495466868",
         qrAccountName: "HO KINH DOANH TIEM CHE NA",
       },
     });

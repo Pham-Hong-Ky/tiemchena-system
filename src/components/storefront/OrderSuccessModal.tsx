@@ -18,7 +18,7 @@ import { OrderType } from "@/types";
 import { useTheme } from "@/context/ThemeContext";
 import { SHOP_ENV } from "@/config/shopEnv";
 import { toast } from "@/context/ToastContext";
-import { generateVietQrEmvCo } from "@/lib/vietqr";
+import { generateVietQrEmvCo, getBankDisplayName } from "@/lib/vietqr";
 
 interface OrderSuccessModalProps {
   order: OrderType | null;
@@ -35,8 +35,8 @@ export function OrderSuccessModal({
   const [copiedText, setCopiedText] = useState("");
   const [localQr, setLocalQr] = useState<string>("");
 
-  const bankId = SHOP_ENV.bankId || "MB";
-  const accountNo = SHOP_ENV.accountNumber || "836888181";
+  const bankId = SHOP_ENV.bankId || "TPB";
+  const accountNo = SHOP_ENV.accountNumber || "54495466868";
   const accountName = SHOP_ENV.accountName || "HO KINH DOANH TIEM CHE NA";
 
   useEffect(() => {
@@ -102,6 +102,9 @@ export function OrderSuccessModal({
   };
 
   const isVietQR = order.paymentMethod === "VIETQR";
+  const isPaid = order.paymentStatus === "PAID";
+  // Đơn QR chưa nhận được tiền: không được báo "thành công" gây hiểu nhầm đã thanh toán
+  const isAwaitingPayment = isVietQR && !isPaid;
   const amount = order.finalAmount;
   const memo = `${order.orderCode} ${order.customerPhone}`;
 
@@ -113,7 +116,7 @@ export function OrderSuccessModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white p-6 text-center relative">
+        <div className={`${isAwaitingPayment ? "bg-gradient-to-r from-amber-500 to-orange-500" : "bg-gradient-to-r from-emerald-600 to-teal-600"} text-white p-6 text-center relative`}>
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition cursor-pointer"
@@ -124,8 +127,8 @@ export function OrderSuccessModal({
           <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-2.5">
             <CheckCircle className="w-8 h-8 text-white stroke-[2.5]" />
           </div>
-          <h3 className="text-xl font-black">Đặt Đơn Thành Công!</h3>
-          <p className="text-xs text-emerald-100 mt-1">
+          <h3 className="text-xl font-black">{isAwaitingPayment ? "Đã Tạo Đơn – Chờ Thanh Toán" : isPaid ? "Thanh Toán Thành Công!" : "Đặt Đơn Thành Công!"}</h3>
+          <p className={`text-xs mt-1 ${isAwaitingPayment ? "text-amber-50" : "text-emerald-100"}`}>
             Mã đơn hàng: <strong className="text-white font-mono bg-black/20 px-2 py-0.5 rounded text-sm">{order.orderCode}</strong>
           </p>
         </div>
@@ -162,7 +165,7 @@ export function OrderSuccessModal({
               <div className="space-y-1.5 text-xs text-left bg-white p-3 rounded-xl border border-orange-100">
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500">Ngân hàng:</span>
-                  <span className="font-bold text-slate-800">MB Bank (Quân Đội)</span>
+                  <span className="font-bold text-slate-800">{getBankDisplayName(bankId)}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-slate-500">Số tài khoản:</span>

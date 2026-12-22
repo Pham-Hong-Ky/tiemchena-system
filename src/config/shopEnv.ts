@@ -6,8 +6,8 @@ export const SHOP_ENV = {
   zaloPhone: process.env.NEXT_PUBLIC_ZALO_PHONE || process.env.NEXT_PUBLIC_HOTLINE || "",
 
   // Cấu hình ngân hàng VietQR
-  bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "MB",
-  accountNumber: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || "836888181",
+  bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "TPB",
+  accountNumber: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || "54495466868",
   accountName: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || "HO KINH DOANH TIEM CHE NA",
 
   // Maps và URL website

@@ -25,7 +25,7 @@ const DEFAULT_SETTINGS: StoreSettingType = {
   openingHours: "09:00 - 22:30",
   bannerAnnouncement:
     "GIẢM NGAY 10% tổng hóa đơn khi đặt trước hoặc chốt đơn qua Zalo hôm nay!",
-  qrBankId: SHOP_ENV.bankId || "MB",
+  qrBankId: SHOP_ENV.bankId || "TPB",
   qrAccountNumber: SHOP_ENV.accountNumber || "",
   qrAccountName: SHOP_ENV.accountName || "TIEM CHE NA",
   zaloUrl: SHOP_ENV.zaloPhone ? `https://zalo.me/${SHOP_ENV.zaloPhone}` : "",
