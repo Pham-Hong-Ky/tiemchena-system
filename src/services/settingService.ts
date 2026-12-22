@@ -1,7 +1,27 @@
 import { prisma } from "@/lib/prisma";
 import { SHOP_ENV } from "@/config/shopEnv";
 
+export function todayVN(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
+}
+
+export async function isClosedToday(): Promise<boolean> {
+  const s = await prisma.storeSetting.findUnique({ where: { id: "default" }, select: { closedDate: true } });
+  return !!s && s.closedDate === todayVN();
+}
+
 const THEMES = ["default", "tet", "noel", "halloween"];
+const EDITABLE_FIELDS = [
+  "storeName",
+  "hotline",
+  "address",
+  "openingHours",
+  "bannerAnnouncement",
+  "zaloUrl",
+  "isAcceptingOrders",
+  "closedDate",
+  "theme",
+];
 
 export const settingService = {
   async getSettings() {
@@ -35,11 +55,21 @@ export const settingService = {
       qrAccountName: SHOP_ENV.accountName || setting.qrAccountName,
       zaloUrl: SHOP_ENV.zaloPhone ? `https://zalo.me/${SHOP_ENV.zaloPhone}` : setting.zaloUrl,
       isBankLocked: true,
+      isClosedToday: setting.closedDate === todayVN(),
     };
   },
 
   async updateSettings(body: any) {
-    const { qrBankId, qrAccountNumber, qrAccountName, id, ...safeUpdateData } = body;
+    // Chỉ cho phép các trường có trong DB (client gửi lại cả isBankLocked, updatedAt... gây lỗi Prisma)
+    const safeUpdateData: Record<string, any> = {};
+    for (const key of EDITABLE_FIELDS) {
+      if (body?.[key] !== undefined) safeUpdateData[key] = body[key];
+    }
+    if (safeUpdateData.closedDate !== undefined) {
+      // Chỉ nhận "today" (đóng cửa hôm nay) hoặc "" (mở lại); giá trị cũ gửi lại từ form bị bỏ qua
+      if (safeUpdateData.closedDate === "today") safeUpdateData.closedDate = todayVN();
+      else if (safeUpdateData.closedDate !== "") delete safeUpdateData.closedDate;
+    }
     if (safeUpdateData.theme !== undefined && !THEMES.includes(safeUpdateData.theme)) {
       delete safeUpdateData.theme;
     }
@@ -64,6 +94,7 @@ export const settingService = {
       qrAccountName: SHOP_ENV.accountName || updated.qrAccountName,
       zaloUrl: SHOP_ENV.zaloPhone ? `https://zalo.me/${SHOP_ENV.zaloPhone}` : updated.zaloUrl,
       isBankLocked: true,
+      isClosedToday: updated.closedDate === todayVN(),
     };
   },
 };

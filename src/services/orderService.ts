@@ -1,5 +1,6 @@
 import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { isClosedToday } from "@/services/settingService";
 import { orderEvents } from "@/lib/orderEvents";
 import { memoryCache } from "@/lib/memoryCache";
 import { emailService } from "@/services/emailService";
@@ -153,6 +154,10 @@ export const orderService = {
     const timeCheck = validateOpeningHours();
     if (!isNonPhysicalOnly && !timeCheck.isOpen) {
       throw new Error(timeCheck.error || "Quán chỉ nhận đơn đặt hàng từ 09:00 đến 22:00");
+    }
+
+    if (!isNonPhysicalOnly && (await isClosedToday())) {
+      throw new Error("Hôm nay quán đã đóng cửa, mong quý khách quay lại vào hôm sau nhé!");
     }
 
     // 0.1 Kiểm tra Blacklist (SĐT hoặc IP đã bị chặn do bom hàng)

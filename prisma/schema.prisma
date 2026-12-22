@@ -145,6 +145,7 @@ model StoreSetting {
   qrAccountName      String   @default("HO KINH DOANH TIEM CHE NA")
   zaloUrl            String   @default("https://zalo.me/0986479285")
   isAcceptingOrders  Boolean  @default(true)
+  closedDate         String   @default("") // yyyy-mm-dd (giờ VN) của ngày đóng cửa; tự mở lại hôm sau
   theme              String   @default("default") // default, tet, noel, halloween – áp dụng cho MỌI thiết bị
   updatedAt          DateTime @updatedAt
 }

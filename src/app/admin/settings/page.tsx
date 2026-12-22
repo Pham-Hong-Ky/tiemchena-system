@@ -35,6 +35,7 @@ const DEFAULT_SETTINGS: StoreSettingType = {
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<StoreSettingType>(DEFAULT_SETTINGS);
   const [isLoading, setIsLoading] = useState(true);
+  const [isToggling, setIsToggling] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
   const [telegram, setTelegram] = useState<{ configured: boolean; hasToken: boolean; chatCount: number } | null>(null);
@@ -99,13 +100,28 @@ export default function AdminSettingsPage() {
     (e: React.ChangeEvent<HTMLInputElement>) =>
       setSettings((prev) => ({ ...prev, [field]: e.target.value }));
 
+  const handleToggleClosed = async () => {
+    const closing = !settings.isClosedToday;
+    if (closing && !window.confirm("Đóng cửa hôm nay? Khách sẽ không đặt được đơn cho đến ngày mai.")) return;
+    setIsToggling(true);
+    try {
+      const updated = await saveSettings({ closedDate: closing ? "today" : "" });
+      setSettings((prev) => ({ ...prev, closedDate: updated.closedDate, isClosedToday: updated.isClosedToday }));
+      toast.success(closing ? "Đã đóng cửa hôm nay" : "Đã mở lại quán");
+    } catch {
+      toast.error("Không thể đổi trạng thái quán");
+    } finally {
+      setIsToggling(false);
+    }
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSaving(true);
     setSaveSuccess(false);
     try {
       // Giao diện lễ hội lưu riêng ở ThemeSelector – không ghi đè bằng giá trị cũ trong form
-      const { theme: _theme, ...rest } = settings;
+      const { theme: _theme, closedDate: _closed, ...rest } = settings;
       await saveSettings(rest);
       setSaveSuccess(true);
       toast.success("Đã lưu cấu hình cửa hàng thành công!");
@@ -137,6 +153,25 @@ export default function AdminSettingsPage() {
           <span>Đã lưu toàn bộ cấu hình thành công!</span>
         </div>
       )}
+
+      <div className={`p-4 rounded-2xl border flex items-center justify-between gap-3 ${settings.isClosedToday ? "bg-red-50 border-red-200" : "bg-white border-slate-200/80"}`}>
+        <div className="text-xs">
+          <p className="font-extrabold text-slate-900">
+            {settings.isClosedToday ? "Hôm nay quán đang ĐÓNG CỬA" : "Quán đang mở bán"}
+          </p>
+          <p className="text-slate-500 mt-0.5">
+            {settings.isClosedToday ? "Khách không đặt được đơn. Tự mở lại vào ngày mai." : "Bấm để ngừng nhận đơn trong hôm nay (tự mở lại vào ngày mai)."}
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled={isToggling}
+          onClick={handleToggleClosed}
+          className={`px-4 py-2 rounded-xl text-xs font-bold text-white shrink-0 disabled:opacity-60 ${settings.isClosedToday ? "bg-emerald-600 hover:bg-emerald-700" : "bg-red-600 hover:bg-red-700"}`}
+        >
+          {settings.isClosedToday ? "Mở lại quán" : "Đóng cửa hôm nay"}
+        </button>
+      </div>
 
       {/* 1. Thông Tin Quán Ăn (Ở TRÊN) */}
       <form onSubmit={handleSave} className="space-y-6">

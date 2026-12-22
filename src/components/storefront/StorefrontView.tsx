@@ -17,6 +17,7 @@ import { Footer } from "@/components/storefront/Footer";
 import { ChatWidget } from "@/components/storefront/ChatWidget";
 import { Loader2, RefreshCw } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
+import { getSettings } from "@/lib/api";
 import { ProductType, CategoryType, ToppingType, OrderType } from "@/types";
 
 interface StorefrontViewProps {
@@ -38,6 +39,11 @@ export function StorefrontView({
   const [toppings, setToppings] = useState<ToppingType[]>(initialToppings);
   const [isLoading, setIsLoading] = useState(!hasInitialData);
   const [loadError, setLoadError] = useState(false);
+  const [isClosedToday, setIsClosedToday] = useState(false);
+
+  useEffect(() => {
+    getSettings().then((s) => setIsClosedToday(!!s.isClosedToday)).catch(() => {});
+  }, []);
 
   // Filter & Search states
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -161,6 +167,11 @@ export function StorefrontView({
       >
         {/* Header */}
         <Header onOpenTracking={() => handleOpenTracking()} />
+        {isClosedToday && (
+          <div className="bg-red-600 text-white text-center text-xs sm:text-sm font-bold px-4 py-2">
+            Hôm nay quán đã đóng cửa, mong quý khách quay lại vào hôm sau nhé! 🙏
+          </div>
+        )}
 
         {/* Main Content */}
         <main className="flex-1">
