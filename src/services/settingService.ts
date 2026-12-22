@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { SHOP_ENV } from "@/config/shopEnv";
 
+const THEMES = ["default", "tet", "noel", "halloween"];
+
 export const settingService = {
   async getSettings() {
     let setting = await prisma.storeSetting.findUnique({
@@ -38,6 +40,9 @@ export const settingService = {
 
   async updateSettings(body: any) {
     const { qrBankId, qrAccountNumber, qrAccountName, id, ...safeUpdateData } = body;
+    if (safeUpdateData.theme !== undefined && !THEMES.includes(safeUpdateData.theme)) {
+      delete safeUpdateData.theme;
+    }
 
     const updated = await prisma.storeSetting.upsert({
       where: { id: "default" },

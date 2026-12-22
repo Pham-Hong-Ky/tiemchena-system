@@ -145,6 +145,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       // fallback
     }
 
+    // Giao diện do admin chọn lưu trên server → mọi thiết bị (điện thoại khách) đều thấy
+    fetch("/api/settings")
+      .then((r) => r.json())
+      .then((json) => {
+        const serverTheme = json?.data?.theme as ThemeMode | undefined;
+        if (json?.success && serverTheme && THEME_CONFIGS[serverTheme]) {
+          setThemeState(serverTheme);
+          try {
+            localStorage.setItem("tiemchena_theme", serverTheme);
+          } catch {
+            // ignore
+          }
+        }
+      })
+      .catch(() => {});
+
     // Listen for storage events across tabs or windows
     const handleStorage = (e: StorageEvent) => {
       if (e.key === "tiemchena_theme" && e.newValue && THEME_CONFIGS[e.newValue as ThemeMode]) {

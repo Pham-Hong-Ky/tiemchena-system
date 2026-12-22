@@ -104,7 +104,9 @@ export default function AdminSettingsPage() {
     setIsSaving(true);
     setSaveSuccess(false);
     try {
-      await saveSettings(settings);
+      // Giao diện lễ hội lưu riêng ở ThemeSelector – không ghi đè bằng giá trị cũ trong form
+      const { theme: _theme, ...rest } = settings;
+      await saveSettings(rest);
       setSaveSuccess(true);
       toast.success("Đã lưu cấu hình cửa hàng thành công!");
       setTimeout(() => setSaveSuccess(false), 3000);

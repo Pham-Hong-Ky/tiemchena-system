@@ -149,6 +149,9 @@ export const telegramService = {
         include: { items: true },
       })) as OrderWithItems | null;
       if (!order) return;
+      // Đơn QR chỉ báo về Telegram khi ĐÃ thanh toán (SePay xác nhận hoặc admin xác nhận tay).
+      // Khách tạo đơn rồi hủy/không trả tiền thì không báo. Đơn chốt qua Zalo không có bước trả tiền nên vẫn báo.
+      if (order.paymentMethod !== "ZALO" && order.paymentStatus !== "PAID") return;
 
       const result = await sendTelegramMessage(buildOrderMessage(order));
       if (result.sent) {

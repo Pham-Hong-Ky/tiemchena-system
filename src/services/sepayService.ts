@@ -1,7 +1,9 @@
 import { createHash } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { orderEvents } from "@/lib/orderEvents";
+import { after } from "next/server";
 import { emailService } from "@/services/emailService";
+import { telegramService } from "@/services/telegramService";
 
 export interface SepayWebhookPayload {
   id?: number;
@@ -143,6 +145,11 @@ export const sepayService = {
     });
 
     await emailService.sendOrderConfirmationIfNeeded(updatedOrder.id);
+
+    // Tiền đã về → báo đơn lên Telegram (chạy sau khi trả lời SePay để webhook phản hồi nhanh)
+    after(async () => {
+      await telegramService.notifyNewOrder(updatedOrder.id);
+    });
 
     // 5. Emit real-time SSE notification
     orderEvents.emit("order_updated", updatedOrder);

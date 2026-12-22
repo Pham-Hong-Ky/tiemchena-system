@@ -145,5 +145,6 @@ model StoreSetting {
   qrAccountName      String   @default("HO KINH DOANH TIEM CHE NA")
   zaloUrl            String   @default("https://zalo.me/0986479285")
   isAcceptingOrders  Boolean  @default(true)
+  theme              String   @default("default") // default, tet, noel, halloween – áp dụng cho MỌI thiết bị
   updatedAt          DateTime @updatedAt
 }

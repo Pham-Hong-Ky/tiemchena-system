@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { orderEvents } from "@/lib/orderEvents";
 import { memoryCache } from "@/lib/memoryCache";
@@ -386,32 +387,40 @@ export const orderService = {
 
     if (stockToDeduct.size > 0) memoryCache.invalidatePrefix("products:");
 
-    // Lưu / cập nhật khách vào CRM (không chặn đơn nếu lỗi)
-    try {
-      await prisma.customer.upsert({
-        where: { phone: cleanPhone },
-        create: {
-          name: data.customerName.trim(),
-          phone: cleanPhone,
-          zalo: cleanPhone,
-          email: cleanEmail,
-          address: data.customerAddress.trim(),
-          source: "order",
-        },
-        update: {
-          name: data.customerName.trim(),
-          address: data.customerAddress.trim(),
-          ...(cleanEmail ? { email: cleanEmail } : {}),
-        },
-      });
-    } catch (e) {
-      console.warn("Customer upsert warning:", e);
-    }
-
     orderEvents.emit("new_order", order);
 
-    // Báo đơn mới về Telegram (không chặn tạo đơn nếu Telegram lỗi)
-    await telegramService.notifyNewOrder(order.id);
+    // Việc phụ chạy SAU khi đã trả đơn về cho khách (khách thấy mã QR ngay, không phải chờ):
+    // (Telegram chỉ gửi nếu đơn đã thanh toán hoặc chốt qua Zalo – xem telegramService.notifyNewOrder)
+    // lưu khách vào CRM + báo Telegram (Telegram có thể retry vài giây). Lỗi không ảnh hưởng đơn.
+    const crmData = {
+      name: data.customerName.trim(),
+      phone: cleanPhone,
+      email: cleanEmail,
+      address: data.customerAddress.trim(),
+    };
+    after(async () => {
+      try {
+        await prisma.customer.upsert({
+          where: { phone: crmData.phone },
+          create: {
+            name: crmData.name,
+            phone: crmData.phone,
+            zalo: crmData.phone,
+            email: crmData.email,
+            address: crmData.address,
+            source: "order",
+          },
+          update: {
+            name: crmData.name,
+            address: crmData.address,
+            ...(crmData.email ? { email: crmData.email } : {}),
+          },
+        });
+      } catch (e) {
+        console.warn("Customer upsert warning:", e);
+      }
+      await telegramService.notifyNewOrder(order.id);
+    });
 
     return order;
   },

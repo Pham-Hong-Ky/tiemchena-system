@@ -3,6 +3,7 @@
 import React from "react";
 import { useTheme, THEME_CONFIGS, ThemeMode } from "@/context/ThemeContext";
 import { toast } from "@/context/ToastContext";
+import { saveSettings } from "@/lib/api";
 import { Sparkles, Check, Palette, ExternalLink } from "lucide-react";
 import { ButtonFestiveDecorator } from "@/components/theme/ButtonFestiveDecorator";
 
@@ -11,7 +12,10 @@ export function ThemeSelector() {
 
   const handleSelectTheme = (mode: ThemeMode) => {
     setTheme(mode);
-    toast.success(`Đã áp dụng giao diện: ${THEME_CONFIGS[mode].name}`, "Chủ đề giao diện");
+    // Lưu lên server để khách trên điện thoại/máy khác cũng thấy giao diện này
+    saveSettings({ theme: mode })
+      .then(() => toast.success(`Đã áp dụng giao diện: ${THEME_CONFIGS[mode].name}`, "Chủ đề giao diện"))
+      .catch(() => toast.error("Chưa lưu được giao diện lên máy chủ, thử lại nhé", "Chủ đề giao diện"));
   };
 
   const themeList = Object.values(THEME_CONFIGS);

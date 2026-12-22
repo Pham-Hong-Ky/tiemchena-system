@@ -95,6 +95,7 @@ export interface StoreSettingType {
   qrAccountName?: string;
   zaloUrl?: string;
   isAcceptingOrders?: boolean;
+  theme?: string;
   isBankLocked?: boolean;
 }
 
