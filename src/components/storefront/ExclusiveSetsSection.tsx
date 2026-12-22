@@ -73,7 +73,7 @@ export function ExclusiveSetsSection({ onSelectCategory }: ExclusiveSetsSectionP
             </div>
           </div>
 
-          {/* Card 2: Bộ tứ giải nhiệt */}
+          {/* Card 2: Chân gà sốt Thái */}
           <div className="relative rounded-3xl overflow-hidden shadow-lg border border-amber-200/60 group bg-slate-900 aspect-[16/10] sm:aspect-[16/9] flex flex-col justify-end p-5 sm:p-7 text-white">
             <img
               src="/banners/chan-ga-sot-thai.jpg"
@@ -88,20 +88,20 @@ export function ExclusiveSetsSection({ onSelectCategory }: ExclusiveSetsSectionP
             {/* Content */}
             <div className="relative z-10 space-y-2">
               <span className="inline-block bg-blue-600 text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full tracking-wider shadow">
-                Bộ Tứ Giải Nhiệt Thanh Mát
+                Chân Gà Sốt Thái Đặc Biệt
               </span>
               <h3 className="text-lg sm:text-xl font-black text-white leading-snug drop-shadow-sm">
-                Chè Xoài • Trà Sữa • Tào Phớ • Sữa Chua Mít
+                Chân Gà Sốt Thái • Chân Gà Sả Tắc
               </h3>
               <p className="text-xs sm:text-sm text-slate-200 line-clamp-2 drop-shadow">
-                Cốt dừa béo ngậy nguyên chất, caramen mịn tan, ngọt thanh không ngấy!
+                Chua ngọt cay đậm vị, giòn sần sật, ăn một lần là nhớ mãi!
               </p>
               <div className="pt-2">
                 <button
-                  onClick={() => handleNavigate("che")}
+                  onClick={() => handleNavigate("chan-ga")}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs sm:text-sm py-3 px-6 rounded-2xl shadow-lg shadow-black/20 transition-all active:scale-95 cursor-pointer"
                 >
-                  <span>Xem Menu Chè & Tráng Miệng</span>
+                  <span>Xem Menu Chân Gà</span>
                   <ArrowRight className="w-4 h-4 text-orange-600" />
                 </button>
               </div>
